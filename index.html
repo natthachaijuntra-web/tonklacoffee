@@ -173,7 +173,7 @@ body:has(.page.on .cs) footer{display:none}body:has(.page.on .cs){padding-bottom
    <div class="eyebrow">A modern loft coffee shop in Trang</div>
    <h1 data-i="hero_t"></h1>
    <p class="mut" data-i="hero_p"></p>
-   <div class="row"><a class="btn p" href="#" data-i="cta_book"></a><a class="btn" href="#delivery" data-i="cta_order"></a></div>
+   <div class="row"><a class="btn p" href="#meeting" data-i="cta_book"></a><a class="btn" href="#delivery" data-i="cta_order"></a></div>
   </div>
   <div class="art rv"><span id="artIc"></span><span class="chip" style="left:18px;top:24px" data-i="c1"></span><span class="chip" style="right:18px;top:110px" data-i="c2"></span><span class="chip" style="left:30px;bottom:26px" data-i="c3"></span></div>
  </div></section>
@@ -192,7 +192,7 @@ body:has(.page.on .cs) footer{display:none}body:has(.page.on .cs){padding-bottom
 <div class="page" id="p-about"><div class="ab">
  <section style="padding-bottom:20px"><div class="wrap"><div class="tt" data-i="nav_about"></div>
   <div class="q rv"><i>&ldquo;</i><b data-i="hero_t"></b><span data-i="open"></span><em data-i="yrs"></em><i>&rdquo;</i></div></div></section>
- <section class="alt"><div class="wrap" style="max-width:720px"><h3 data-i="under" style="margin:0"></h3><div class="sg">a modern loft <span style="color:var(--leaf)">coffee shop in Trang</span></div><p class="mut" data-i="about_p"></p><a class="btn p" target="_blank" rel="noopener" href="https://sites.google.com/view/tonklacoffee-applyjob/coming-soon" data-i="job"></a></div></section>
+ <section class="alt"><div class="wrap" style="max-width:720px"><h3 data-i="under" style="margin:0"></h3><div class="sg">a modern loft <span style="color:var(--leaf)">coffee shop in Trang</span></div><p class="mut" data-i="about_p"></p><a class="btn p" target="_blank" rel="noopener" href="https://promption.tonklacoffee.site/" data-i="job"></a></div></section>
  <section><div class="wrap"><div class="hr rv"><b data-i="hrs_t"></b><div><span data-i="d1"></span><b>07:30-17:00</b></div><div><span data-i="d2"></span><b>08:30-17:00</b></div></div>
   <h3 style="margin-top:44px" data-i="deliv_s"></h3><div class="dls c" data-dl></div></div></section>
 </div></div>
@@ -240,11 +240,10 @@ var DL=[{n:"WESERVE",u:"https://weserve.co.th/deeplink/?province=72&service_type
 {n:"LINE MAN",u:"https://lin.ee/N9h0WLU",logo:"img/lineman logo.png",bg:"#06C755",fg:"#fff"},
 {n:"ShopeeFood",u:"https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Funiversal-link%2Fnow-food%2Fshop%2F10261539&affiliate_id=15340530002&sub_id=tonklacoffee",logo:"img/shopee food logo.png",bg:"#EE4D2D",fg:"#fff"}];
 /* ===== EDIT HERE: meeting rooms. imgs = 2+ photo URLs per room (empty = placeholder) ===== */
-var RM=[{id:1,c:"10-15",p:80,imgs:["img/MEETING 1-1.png","img/MEETING 1-2.png"]},{id:2,c:"8-10",p:80,imgs:["img/MEETING 2-1.png","img/MEETING 2-2.png"]},{id:3,c:"15-20",p:150,imgs:["img/MEETING 3-1.png","img/MEETING 3-2.png"]}];
-/* ===== EDIT HERE: news & promotions. One object per card; imgs = any number of photos for that card; terms:true shows the terms button ===== */
+var RM=[{id:1,c:"10-15",p:80,imgs:["img/MEETING 1-1.png","img/MEETING 1-2.png"]},{id:2,c:"8-10",p:80,imgs:["img/MEETING 2-1.png","img/MEETING 2-2.png"]},{id:3,c:"15-20",p:150,imgs:["img/MEETING 3-1.png","img/MEETING 3-2.png"]}];/* ===== EDIT HERE: news & promotions. One object per card; imgs = any number of photos for that card; terms:true shows the terms button ===== */
 var PROMOS=[{tag:"Eco",title:{th:"แคมเปญรักษ์โลก เพียงนำแก้วมาเอง รับทันทีส่วนลด 5 บาท ไม่จำกัดสิทธิ์ ตั้งแต่วันนี้เป็นต้นไป",en:"Eco campaign: bring your own cup and get 5 baht offrting today"},terms:true,imgs:["img/ส่วนลด (รักษ์โลก).png"]}];
 var SO=[["Facebook","fb","https://www.facebook.com/tonklacoffee"],["Messenger","msg","https://m.me/tonklacoffee"],["TikTok","tt","https://www.tiktok.com/@tkcftrang?is_from_webapp=1&sender_device=pc"],["Instagram","ig","https://www.instagram.com/tkcf.connext/"]];
-var WEB=[["promo","https://sites.google.com/view/tonklacoffee-promotion-trang?usp=sharing"],["job","https://sites.google.com/view/tonklacoffee-applyjob/coming-soon"]];
+var WEB=[["promo","https://promption.tonklacoffee.site/"],["job","https://applyjob.tonklacoffee.site/"]];
 var D={th:{nav_home:"หน้าหลัก",nav_meeting:"ห้องประชุม",nav_about:"เกี่ยวกับเรา",nav_contact:"ติดต่อเรา",
 hero_t:"ต้นกล้า คอฟฟี",hero_p:"ร้านกาแฟสไตล์ลอฟต์ในจังหวัดตรัง กาแฟคุณภาพ\nพร้อมพื้นที่ Co-Working และห้องประชุมส่วนตัว",cta_book:"จองห้องประชุม",cta_order:"สั่งเดลิเวอรี",c1:"Modern Loft",c2:"Co-Working",c3:"ห้องประชุมส่วนตัว",st1:"ปีในจังหวัดตรัง",st2:"ห้องประชุม",st3:"เริ่มต้น / ชั่วโมง",
 news:"ข่าวสารและโปรโมชัน",p2_t:"แคมเปญรักษ์โลก เพียงนำแก้วมาเอง รับทันทีส่วนลด 5 บาท ไม่จำกัดสิทธิ์ ตั้งแต่วันนี้เป็นต้นไป",terms:"ดูเงื่อนไข",terms_p:"เพียงนำแก้วส่วนตัวมาใส่เครื่องดื่ม รับส่วนลดทันที 5 บาทต่อแก้ว ไม่จำกัดจำนวนครั้ง ",deliv_t:"สั่งเดลิเวอรี",deliv_s:"บริการเดลิเวอรี่",
