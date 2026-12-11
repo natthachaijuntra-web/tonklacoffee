@@ -210,7 +210,7 @@ body:has(.page.on .cs) footer{display:none}body:has(.page.on .cs){padding-bottom
 
 <footer><div class="wrap row" style="justify-content:space-between"><span>© 2026 TONKLA COFFEE</span><button class="btn s" id="ckOpen" data-i="ck_set"></button></div></footer>
 
-<div class="modal" id="m-terms"><div class="box"><h3 data-i="p2_t"></h3><p class="mut" data-i="terms_p"></p><button class="btn s" data-close data-i="close"></button></div></div>
+<div class="modal" id="m-terms"><div class="box"><h3 id="termsTitle"></h3><p class="mut" id="termsBody" style="white-space:pre-line"></p><button class="btn s" data-close data-i="close"></button></div></div>
 <div class="modal" id="m-book"><div class="box"><h3 data-i="book_t"></h3>
  <div id="bform">
  <label data-i="room"></label><select id="bRoom"></select>
@@ -242,8 +242,30 @@ var DL=[{n:"WESERVE",u:"https://weserve.co.th/deeplink/?province=72&service_type
 {n:"LINE MAN",u:"https://lin.ee/N9h0WLU",logo:"img/lineman logo.png",bg:"#06C755",fg:"#fff"},
 {n:"ShopeeFood",u:"https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Funiversal-link%2Fnow-food%2Fshop%2F10261539&affiliate_id=15340530002&sub_id=tonklacoffee",logo:"img/shopee food logo.png",bg:"#EE4D2D",fg:"#fff"}];
 /* ===== EDIT HERE: meeting rooms. imgs = 2+ photo URLs per room (empty = placeholder) ===== */
-var RM=[{id:1,c:"10-15",p:80,imgs:["img/MEETING 1-1.png","img/MEETING 1-2.png"]},{id:2,c:"8-10",p:80,imgs:["img/MEETING 2-1.png","img/MEETING 2-2.png"]},{id:3,c:"15-20",p:150,imgs:["img/MEETING 3-1.png","img/MEETING 3-2.png"]}];/* ===== EDIT HERE: news & promotions. One object per card; imgs = any number of photos for that card; terms:true shows the terms button ===== */
-var PROMOS=[{tag:"Eco",title:{th:"แคมเปญรักษ์โลก เพียงนำแก้วมาเอง รับทันทีส่วนลด 5 บาท ไม่จำกัดสิทธิ์ ตั้งแต่วันนี้เป็นต้นไป",en:"Eco campaign: bring your own cup and get 5 baht offrting today"},terms:true,imgs:["img/ส่วนลด (รักษ์โลก).png"]}];
+var RM=[{id:1,c:"10-15",p:80,imgs:["img/MEETING 1-1.png","img/MEETING 1-2.png"]},{id:2,c:"8-10",p:80,imgs:["img/MEETING 2-1.png","img/MEETING 2-2.png"]},{id:3,c:"15-20",p:150,imgs:["img/MEETING 3-1.png","img/MEETING 3-2.png"]}];
+/* ===== EDIT HERE: news & promotions. One object per card; imgs = any number of photos; terms:true shows the terms button; termsText = popup details ===== */
+var PROMOS=[
+    {
+    tag:"Day off",
+    title:{th:"ต้นกล้า คอฟฟี แจ้งวันหยุดร้านช่วงเทศกาลปีใหม่ ตั้งแต่วันที่ 31 ธ.ค. 69 - 2 ม.ค. 70",en:"Tonkla Coffee will be closed for the New Year holiday season from December 31, 2026, to January 2, 2027."},
+    terms:true,
+    termsText:{
+      th:"ร้านจะกลับมาเปิดให้บริการตามปกติในวันที่ 3 ม.ค. 2570",
+      en:"The shop will reopen as usual on Jan 3, 2027"
+    },
+    imgs:["img/ปิดปีใหม่.png"]
+  },
+  {
+    tag:"Eco",
+    title:{th:"แคมเปญรักษ์โลก เพียงนำแก้วมาเอง รับทันทีส่วนลด 5 บาท ไม่จำกัดสิทธิ์ ตั้งแต่วันนี้เป็นต้นไป",en:"Eco campaign: bring your own cup and get 5 baht off, unlimited, starting today"},
+    terms:true,
+    termsText:{
+      th:"เพียงนำแก้วส่วนตัวมาใส่เครื่องดื่ม รับส่วนลดทันที 5 บาทต่อแก้ว ไม่จำกัดจำนวนครั้ง เงื่อนไขเป็นไปตามที่ร้านกำหนด",
+      en:"Bring your own cup or bottle for a refill and get 5 baht off per cup, unlimited times. Terms may change as announced by the shop."
+    },
+    imgs:["img/ส่วนลด (รักษ์โลก).png"]
+  }
+];
 var SO=[["Facebook","fb","https://www.facebook.com/tonklacoffee"],["Messenger","msg","https://m.me/tonklacoffee"],["TikTok","tt","https://www.tiktok.com/@tkcftrang?is_from_webapp=1&sender_device=pc"],["Instagram","ig","https://www.instagram.com/tkcf.connext/"]];
 var WEB=[["promo","https://promption.tonklacoffee.site/"],["job","https://applyjob.tonklacoffee.site/"]];
 var D={th:{nav_home:"หน้าหลัก",nav_meeting:"ห้องประชุม",nav_about:"เกี่ยวกับเรา",nav_contact:"ติดต่อเรา",
@@ -302,7 +324,7 @@ function render(){
  $("#bkNote").hidden=BOOKING_OPEN;
  $$("[data-i]").forEach(function(e){e.innerHTML=esc(t(e.getAttribute("data-i"))).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")});
  $("#brand").innerHTML='<img class="lg-l" src="'+LOGO_B+'" alt="TONKLA COFFEE"><img class="lg-d" src="'+LOGO_W+'" alt="TONKLA COFFEE">';$("#artIc").innerHTML='<img class="alg" src="'+LOGO_W+'" alt="TONKLA COFFEE">';
- $("#promos").innerHTML=PROMOS.map(function(p){var im=p.imgs.length?p.imgs:["",""],n=im.length;var sl=im.map(function(u,k){return u?'<img class="zm" src="'+ea(u)+'" alt="" referrerpolicy="no-referrer">':'<div class="slot">'+ic("img",24)+t("photo")+' '+(k+1)+'</div>'}).join("");return '<div class="card room rv"><div class="ph"><div class="strip">'+sl+'</div>'+(n>1?'<button class="sl" style="left:8px" data-sl="-1" aria-label="prev">&lsaquo;</button><button class="sl" style="right:8px" data-sl="1" aria-label="next">&rsaquo;</button><span class="cnt">1 / '+n+'</span>':'')+'</div><div class="eyebrow">'+p.tag+'</div><h3 style="margin:4px 0 12px">'+(p.title[lang]||p.title.th)+'</h3>'+(p.terms?'<button class="btn s" data-terms>'+t("terms")+'</button>':'')+'</div>'}).join("");
+ $("#promos").innerHTML=PROMOS.map(function(p,idx){var im=p.imgs.length?p.imgs:["",""],n=im.length;var sl=im.map(function(u,k){return u?'<img class="zm" src="'+ea(u)+'" alt="" referrerpolicy="no-referrer">':'<div class="slot">'+ic("img",24)+t("photo")+' '+(k+1)+'</div>'}).join("");return '<div class="card room rv"><div class="ph"><div class="strip">'+sl+'</div>'+(n>1?'<button class="sl" style="left:8px" data-sl="-1" aria-label="prev">&lsaquo;</button><button class="sl" style="right:8px" data-sl="1" aria-label="next">&rsaquo;</button><span class="cnt">1 / '+n+'</span>':'')+'</div><div class="eyebrow">'+p.tag+'</div><h3 style="margin:4px 0 12px">'+(p.title[lang]||p.title.th)+'</h3>'+(p.terms?'<button class="btn s" data-terms="'+idx+'">'+t("terms")+'</button>':'')+'</div>'}).join("");
  e404();soonPage();if(!PROMOS.length)$("#promos").innerHTML='<div class="card" style="text-align:center;grid-column:1/-1"><div class="cs-t" style="font-size:clamp(28px,6vw,44px);animation:none">Coming Soon</div><p class="mut" style="margin:6px 0 0">'+t("soon_n")+'</p></div>';
  var nav=NAV.map(function(n){return '<a href="#'+n+'" data-nav="'+n+'">'+t("nav_"+n)+'</a>'}).join("");
  $("#links").innerHTML=nav;$("#drawer").innerHTML=nav;$("#burger").innerHTML=ic("menu");
@@ -323,7 +345,7 @@ function calc(){var r=RM[+$("#bRoom").value-1]||RM[0],d=dur(),st=$("#bStart").va
 document.addEventListener("click",function(e){var tg=e.target;
  if(tg.classList.contains("modal")){closeAll();return}
  if(tg.classList.contains("zm")){$("#lbImg").src=tg.src;open("m-lb");return}
- var el=tg.closest("[data-book],[data-close],[data-sl],[data-terms]");if(!el)return;if(el.hasAttribute("data-terms")){open("m-terms");return}
+ var el=tg.closest("[data-book],[data-close],[data-sl],[data-terms]");if(!el)return;if(el.hasAttribute("data-terms")){var p=PROMOS[+el.getAttribute("data-terms")];if(p){$("#termsTitle").textContent=p.title[lang]||p.title.th;$("#termsBody").textContent=(p.termsText&&(p.termsText[lang]||p.termsText.th))||t("terms_p")}open("m-terms");return}
  if(el.hasAttribute("data-close"))closeAll();
  else if(el.hasAttribute("data-sl")){var s=el.parentNode.querySelector(".strip");s.scrollBy({left:s.clientWidth*(+el.getAttribute("data-sl")),behavior:"smooth"})}
  else{$("#bRoom").value=el.getAttribute("data-book");$("#bform").hidden=false;$("#bsum").hidden=true;calc();open("m-book")}});
